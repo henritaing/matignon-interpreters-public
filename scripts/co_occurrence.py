@@ -1,6 +1,6 @@
 import pandas as pd
 
-df = pd.read_csv("data/coocc_src.csv")
+df = pd.read_csv("results/coocc_src.csv")
 
 # video × interpreter grid: 1 if the interpreter worked on the video, else 0
 m = pd.crosstab(df["Video_ID"], df["Interpreter_#_A"]).clip(upper=1)

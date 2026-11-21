@@ -13,7 +13,11 @@ This protocol describes how the interpreter labels released in this repository w
 
 - **Annotator A** (main annotator) annotates all 67 videos.
 - **Annotator B** (second annotator) is a French PhD student. Both annotators are hearing and do not sign.
-- **Training:** annotator B attends a one-hour session in which he reads these guidelines and watches a demonstration of the annotation process on 10 segments.
+- **Annotator C** (third annotator) is a psychology student. 
+
+The three annotators are hearing and do not sign.
+
+- **Training:** annotator B & C attend a one-hour session in which they read these guidelines and watch a demonstration of the annotation process on 10 segments.
 
 ## 3. Interpreter gallery
 
@@ -27,7 +31,7 @@ A first fast pass over all 67 videos identifies every distinct interpreter and b
 
 - A **segment** is one interpreter's continuous turn in a video.
 - A **transition** is the handover between two interpreters. It starts when the interpreter leaves the frame and ends when the next interpreter is settled in the middle of the frame with the face visible.
-- Annotator A fixes all segment boundaries and transition windows for the 67 videos in a first pass, and labels them in a second pass. The boundaries are then frozen, so that both annotators label exactly the same segments.
+- Annotator A fixes all segment boundaries and transition windows for the 67 videos in a first pass, and labels them in a second pass. The boundaries are then frozen, so that the three annotators label exactly the same segments.
 - Boundaries are placed with a precision of about **±1 s per boundary**.
 - **Consistency check:** `blank.py`, an automatic blank-frame detector (per-video adaptive thresholds with hysteresis; the first 90 s of each video are skipped), was run on the videos to check whether any transition had been missed. The detector has not been evaluated and is not used to produce the labels.
 
@@ -45,6 +49,8 @@ Annotations are entered in one Google Sheet and exported as `Annotation_results.
 | `Uncertainty_Flag_A` | `Y` / `N` |
 | `Interpreter_#_B` | Interpreter ID assigned by annotator B (filled only for the agreement sample) |
 | `Uncertainty_Flag_B` | `Y` / `N` (agreement sample only) |
+| `Interpreter_#_C` | Interpreter ID assigned by annotator C (filled only for the minority sample) |
+| `Uncertainty_Flag_C` | `Y` / `N` (minority sample only) |
 | `Comments` | Free text |
 
 Using the frozen gallery and the frozen segments, each annotator fills only their own columns.
@@ -55,8 +61,11 @@ Using the frozen gallery and the frozen segments, each annotator fills only thei
 
 ## 6. Quality control
 
-- **Agreement sample:** 48 segments (about 20% of the segments), drawn at random with a fixed seed, are annotated by both annotators with the same frozen gallery. Because annotator B was trained by annotator A and uses the same gallery, the two annotations are not fully independent.
-- **Inter-annotator agreement:** measured with Cohen's kappa on the segments where both annotators committed to an interpreter ID. Raw agreement is reported with an exact (Clopper–Pearson) 95% confidence interval, which is the more informative figure when agreement is perfect.
+## 6. Quality control
+
+- **Agreement sample:** 48 segments (about 20% of the segments), drawn at random with a fixed seed, are annotated by annotators A and B with the same frozen gallery. Annotator B cannot see annotator A's labels and annotates the segments in segment index order. Because annotator B was trained by annotator A and uses the same gallery, A's and B's annotations are not fully independent.
+- **Minority sample:** The agreement sample does not cover 6 of the 11 minority interpreters. To address this, annotator C annotates a second sample with the same frozen gallery. So that the annotator does not lean towards rare IDs, the sample mixes the 16 segments of the 6 uncovered interpreters with 10 distractor segments from the other interpreters, drawn at random with a second fixed seed, for a total of 26 segments. Annotator C cannot see annotator A's or B's labels and annotates the 26 segments in shuffled order. Because annotator C was also trained by annotator A and uses the same gallery, A's and C's annotations are not fully independent. This sample is enriched by design and is not random, so its agreement is reported separately and is not pooled with the agreement sample.
+- **Inter-annotator agreement:** measured separately for each sample (A–B on the agreement sample, A–C on the minority sample) with Cohen's kappa, on the segments where both annotators of the pair committed to an interpreter ID. Raw agreement is reported with an exact (Clopper–Pearson) 95% confidence interval, which is the more informative figure when agreement is perfect.
 - **Conflict resolution:** disagreements and uncertain segments are resolved by adjudication. If no consensus is reached, the segment is excluded, and the number and identity of excluded segments are reported.
 
 ## 7. Outcome
@@ -64,11 +73,11 @@ Using the frozen gallery and the frozen segments, each annotator fills only thei
 - 67 videos, **242 segments**, **175 transitions**, **15 interpreters** (matching Halbout et al., 2024).
 - Annotator A raised no uncertainty flag and used no `New_#` label.
 - Agreement sample: 1 segment of 48 flagged as uncertain (2.08%), resolved by consensus. On the other 47: raw agreement 47/47 = 100% (95% CI [92.5%, 100%]), Cohen's κ = 1.00. No segment was excluded.
+- Annotator C (TBD)
 
 ## 8. Known limitations
 
-- A single main annotator for the 67 videos; both annotators are hearing and do not sign.
-- The agreement sample does not cover 6 of the 11 minority interpreters, so the reported agreement does not apply to the rarest labels.
+- A single main annotator for the 67 videos; the three annotators are hearing and do not sign.
 - Segment boundaries have not been independently validated.
 - Segments are time intervals: anyone joining them with the audio-aligned subtitles may run into the handover problem.
 

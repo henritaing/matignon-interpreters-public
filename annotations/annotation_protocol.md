@@ -12,7 +12,7 @@ This protocol describes how the interpreter labels released in this repository w
 ## 2. Annotators and training
 
 - **Annotator A** (main annotator) annotates all 67 videos.
-- **Annotator B** (second annotator) is a French PhD student. Both annotators are hearing and do not sign.
+- **Annotator B** (second annotator) is a French PhD student.
 - **Annotator C** (third annotator) is a psychology student. 
 
 The three annotators are hearing and do not sign.
@@ -59,7 +59,6 @@ Using the frozen gallery and the frozen segments, each annotator fills only thei
 - **Unsure which interpreter it is:** the annotator writes `0` in their own column and raises their uncertainty flag.
 - **Face not in the gallery:** the annotator writes `New_#` in their own column and raises their uncertainty flag. These cases are set aside during annotation and adjudicated after the full pass.
 
-## 6. Quality control
 
 ## 6. Quality control
 

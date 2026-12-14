@@ -1,8 +1,6 @@
 # Private / not for public repo
-data/
-refs/
-archives/
-project_state.md
+annotations/
+results/annotation_results.csv
 
 # Python
 __pycache__/

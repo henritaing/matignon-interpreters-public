@@ -42,14 +42,15 @@ Annotations are entered in one Google Sheet and exported as `Annotation_results.
 | Column | Content |
 |---|---|
 | `VideoID` | YouTube video ID, as listed in `Matignon-LSF_video_list.csv` (Halbout et al., 2024) |
+| `Video_Name` | YouTube video name |
 | `SegmentIndex` | Position of the segment in the video |
-| `Segment Start`, `Segment End` | `HH:MM:SS.mmm` |
-| `Transition Start`, `Transition End` | `HH:MM:SS.mmm` |
-| `Interpreter_#_A` | Interpreter ID assigned by annotator A |
+| `Segment_Start`, `Segment_End` | `HH:MM:SS.mmm` |
+| `Transition_Start`, `Transition_End` | `HH:MM:SS.mmm` |
+| `Interpreter_A` | Interpreter ID assigned by annotator A |
 | `Uncertainty_Flag_A` | `Y` / `N` |
-| `Interpreter_#_B` | Interpreter ID assigned by annotator B (filled only for the agreement sample) |
+| `Interpreter_B` | Interpreter ID assigned by annotator B (filled only for the agreement sample) |
 | `Uncertainty_Flag_B` | `Y` / `N` (agreement sample only) |
-| `Interpreter_#_C` | Interpreter ID assigned by annotator C (filled only for the minority sample) |
+| `Interpreter_C` | Interpreter ID assigned by annotator C (filled only for the minority sample) |
 | `Uncertainty_Flag_C` | `Y` / `N` (minority sample only) |
 | `Comments` | Free text |
 
@@ -57,8 +58,7 @@ Using the frozen gallery and the frozen segments, each annotator fills only thei
 
 **Edge cases:**
 - **Unsure which interpreter it is:** the annotator writes `0` in their own column and raises their uncertainty flag.
-- **Face not in the gallery:** the annotator writes `New_#` in their own column and raises their uncertainty flag. These cases are set aside during annotation and adjudicated after the full pass.
-
+- **Face not in the gallery:** the annotator writes `New` in their own column and raises their uncertainty flag. These cases are set aside during annotation and adjudicated after the full pass.
 
 ## 6. Quality control
 
@@ -70,9 +70,10 @@ Using the frozen gallery and the frozen segments, each annotator fills only thei
 ## 7. Outcome
 
 - 67 videos, **242 segments**, **175 transitions**, **15 interpreters** (matching Halbout et al., 2024).
-- Annotator A raised no uncertainty flag and used no `New_#` label.
+- Annotator A raised no uncertainty flag and used no `New` label.
 - Agreement sample: 1 segment of 48 flagged as uncertain (2.08%), resolved by consensus. On the other 47: raw agreement 47/47 = 100% (95% CI [92.5%, 100%]), Cohen's κ = 1.00. No segment was excluded.
-- Annotator C (TBD)
+- Minority sample: 0 segment of 26 segments flagged as uncertain (0.00%). On the 26, raw agreement 25/26 = 
+
 
 ## 8. Known limitations
 

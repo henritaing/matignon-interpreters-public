@@ -1,6 +1,7 @@
 # Private / not for public repo
 annotations/
 results/annotation_results.csv
+.claude
 
 # Python
 __pycache__/
